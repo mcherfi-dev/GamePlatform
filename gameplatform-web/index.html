@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="GamePlatform — plateforme de jeux multijoueur entre amis, en temps réel." />
+    <meta name="theme-color" content="#0f1222" />
+    <title>GamePlatform — Jeux multijoueur en temps réel</title>
+    <script>
+      (function () {
+        // Keep in sync with stores/usePlayerStore.ts: dark-first by design, applied here
+        // (before React mounts) to avoid a flash of the wrong theme on load.
+        try {
+          var raw = localStorage.getItem('gameplatform-player-store');
+          var theme = raw ? JSON.parse(raw).state?.theme : null;
+          document.documentElement.classList.toggle('dark', theme !== 'light');
+        } catch {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
